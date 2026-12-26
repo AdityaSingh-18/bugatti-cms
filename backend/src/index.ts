@@ -1,24 +1,60 @@
-import { buildApp } from "./app.ts";
+import Fastify from "fastify";
 
-const app = buildApp();
+// Initialize Fastify
+const app = Fastify({
+    logger: {
+        level: "info",
+        redact: [
+            "req.headers.authorization",
+            "req.headers.cookie",
+            "res.headers['set-cookie']",
+            "req.body.password",
+            "req.body.currentPassword",
+            "req.body.newPassword",
+        ],
+    },
+});
 
-const startServer = async () => {
-    try {
-        const port = Number(process.env.PORT ?? 3000);
+// Register application routes and middleware
+app.register(async (instance) => {
+    instance.log.info("Initializing Bugatti CMS application.");
 
-        await app.listen({
-            port,
-            host: "127.0.0.1",
-        });
+    const { buildApp } = await import("./buildApp.js");
 
-        app.log.info(
-            "Bugatti CMS backend started successfully."
-        );
-    } catch (error) {
-        app.log.error(error);
+    buildApp(instance);
 
-        process.exit(1);
+    instance.log.info("Application routes registered.");
+});
+
+// Start backend server
+app.listen({
+    port: Number(process.env.PORT ?? 3000),
+}, (error, address) => {
+    if (error) {
+        const safeMessage =
+            error.message.startsWith("BETTER_AUTH_URL ") ||
+            error.message.startsWith("FRONTEND_URL ") ||
+            error.message.startsWith("DATABASE_URL ") ||
+            error.message.startsWith("BETTER_AUTH_SECRET ")
+                ? error.message
+                : undefined;
+
+        app.log.error({
+            errorName: error.name,
+            errorCode: "code" in error
+                ? error.code
+                : undefined,
+            message: safeMessage,
+            location: error.stack
+                ?.split("\n")
+                .filter((line) => line.trim().startsWith("at "))
+                .slice(0, 5),
+        }, "Unable to initialize Bugatti CMS backend.");
+
+        throw error;
     }
-};
 
-await startServer();
+    app.log.info({
+        address,
+    }, "Bugatti CMS backend started successfully.");
+});
