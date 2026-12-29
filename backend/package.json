@@ -18,6 +18,7 @@
   "keywords": [],
   "type": "module",
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@inquirer/prompts": "^10.0.2",
     "@types/node": "^26.6.12",
     "drizzle-kit": "^0.31.11",
