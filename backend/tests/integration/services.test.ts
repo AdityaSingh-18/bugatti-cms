@@ -10,11 +10,11 @@ vi.mock("@neondatabase/serverless", () => ({}));
 
 // Replace database connections with the isolated test database
 vi.mock("../../src/db/index.js", () => {
-    return import("../helpers/testDB.js");
+    return import("../helpers/testDb.js");
 });
 
 vi.mock("../../src/db/transaction.js", () => {
-    return import("../helpers/testDB.ts");
+    return import("../helpers/testDb.js");
 });
 
 import * as quotes from "../../src/services/quotes.service.js";
