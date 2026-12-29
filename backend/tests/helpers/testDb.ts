@@ -60,7 +60,7 @@ beforeAll(async () => {
     });
 }, 30000);
 
-// Reset temporary content tables before each test
+// Reset temporary content and authentication tables
 beforeEach(async () => {
     await client.exec(`
         TRUNCATE
@@ -69,7 +69,12 @@ beforeEach(async () => {
             brand_stories,
             live_posts,
             quotes,
-            media
+            media,
+            "session",
+            "account",
+            "user",
+            verification,
+            rate_limit
         RESTART IDENTITY
     `);
 });
