@@ -7,6 +7,7 @@ export type Car = {
     video: string | null;
     text: string;
     isPublished: boolean;
+    updatedAt?: string;
     displayOrder: number;
 };
 

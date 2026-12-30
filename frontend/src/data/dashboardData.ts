@@ -5,8 +5,6 @@ import {
     Quote,
 } from "lucide-react";
 
-import { adminNavigation } from "./adminNavigation";
-
 type DashboardCounts = {
     carCount: number | string;
     brandStoryCount: number | string;
@@ -57,19 +55,3 @@ export const getDashboardStats = ({
         iconColor: "text-[#A15F58]",
     },
 ];
-
-const contentDescriptions: Record<string, string> = {
-    "/admin/banners": "Manage hero and feature sections",
-    "/admin/brand-stories": "Manage brand stories, images and links",
-    "/admin/cars": "Manage car models, images and videos",
-    "/admin/quotes": "Manage animated typewriter quotes",
-    "/admin/posts": "Manage social media posts",
-};
-
-export const dashboardContent = adminNavigation
-    .filter((group) => group.title === "Content")
-    .flatMap((group) => group.items)
-    .map((item) => ({
-        ...item,
-        description: contentDescriptions[item.path],
-    }));

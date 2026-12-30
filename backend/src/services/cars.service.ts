@@ -55,6 +55,12 @@ const formatCar = (
         text: car.text,
         isPublished: car.isPublished,
         displayOrder: car.displayOrder,
+
+        ...(scope === "admin"
+            ? {
+                updatedAt: car.updatedAt,
+            }
+            : {}),
     };
 };
 
